@@ -1,0 +1,14 @@
+{
+  "name": "cbc-knust",
+  "description": "Study tools for Claude, built by the KNUST Claude Builder Club",
+  "owner": {
+    "name": "Reuben Amuzu (Amson)"
+  },
+  "plugins": [
+    {
+      "name": "exam-prep-kit",
+      "source": "./plugins/exam-prep-kit",
+      "description": "Turn lecture slides into organic, exam-style practice questions with no AI giveaways"
+    }
+  ]
+}
