@@ -1,63 +1,121 @@
-# Exam Prep Kit
+# Exam Prep Kit 📚
 
-Study tools for Claude, built by the **KNUST Claude Builder Club (CBC)**.
+**Practice questions that don't give the answer away.** Built by the KNUST Claude Builder Club (CBC).
 
-Most AI-generated practice questions are easy to game: the right answer is the longest one, the wrong options are silly, and the answer is nearly always B or C. This kit makes Claude write **organic** questions that feel like a real lecturer set them, so students only score well if they understand the material.
+When you upload slides to Claude and ask for questions, the right answer is usually the longest one, the wrong options are silly, and the answer keeps landing on B or C. You score high but don't learn much.
 
-## What's inside
+Exam Prep Kit makes Claude write questions that feel like your lecturer set them:
 
-| Skill | What it does |
-|---|---|
-| `organic-exam-questions` | Turns slides, notes or PDFs into practice questions across 12 types (MCQ, multiple select, true/false, fill-in, matching, ordering, short answer, calculation, code tracing, error spotting, case study, essay), checks them for giveaways with a script, and gives an answer key with slide references. Also has a one-question-at-a-time quiz mode. |
+- **12 question types:** MCQ, multiple select, true/false, fill-in, matching, ordering, short answer, calculation, code tracing, error spotting, case study and essay
+- **You choose** which types you want and how many
+- **Tricky but fair options** built from mistakes students actually make
+- **Answer key at the end** with the slide each answer came from
+- **Quiz mode, interactive quiz page, or printable PDF**, whichever you prefer
 
-More skills are coming (Lecturer Style, Exam Mode, Explain My Mistakes, Hot Topics, Cram Sheet).
+---
 
-## Install
+## Setup (pick one)
 
-### In Claude Code (as a plugin)
+> **Do the setup on a computer:** either [claude.ai](https://claude.ai) in a browser or the Claude desktop app. It takes about 2 minutes.
+
+### Option A: Claude Pro or Max → install the plugin (recommended)
+
+**1. Turn on file creation** (so the answer-checker can run)
+- Click your name (bottom left) → **Settings** → **Capabilities**
+- Turn on **Code execution and file creation** (in newer versions it's called **Create and edit files**)
+
+**2. Add this repo as a marketplace**
+- Click **Customize** in the left sidebar (or go to [claude.ai/customize](https://claude.ai/customize))
+- Open the **Plugins** tab
+- Click **Add** → **Add marketplace** → **Add from a repository**
+- Paste this and confirm:
+  ```
+  reubenamuzu/exam-prep-kit
+  ```
+
+**3. Install the plugin**
+- Still in **Plugins**, open the **Discover** tab
+- Find **exam-prep-kit** and click **Add**
+
+Done ✅
+
+### Option B: Free plan (or if Option A doesn't work for you) → upload the skill
+
+**1. Download the skill:** [organic-exam-questions.zip](https://github.com/reubenamuzu/exam-prep-kit/releases/latest/download/organic-exam-questions.zip)
+⚠️ **Don't unzip it.** Claude needs the zip file itself.
+
+**2. Turn on file creation**
+- **Settings** → **Capabilities** → turn on **Code execution and file creation** (or **Create and edit files**)
+
+**3. Upload it**
+- Click **Customize** in the left sidebar → **Skills**
+- Click **+** → **Create skill** → **Upload a skill**
+- Choose `organic-exam-questions.zip`
+- Make sure the skill's toggle is **on**
+
+Done ✅
+
+### Option C: Claude Code
 
 ```bash
-claude plugin marketplace add <github-username>/<repo-name>
+claude plugin marketplace add reubenamuzu/exam-prep-kit
 claude plugin install exam-prep-kit@cbc-knust
 ```
 
-Then upload your slides and ask for practice questions, or run `/exam-prep-kit:organic-exam-questions`.
+---
 
-### In the Claude app (as a skill)
+## How to use it
 
-1. Download `organic-exam-questions.zip` from this repo's **Releases** page.
-2. In Claude, make sure **Code execution and file creation** is turned on in Settings > Capabilities.
-3. Go to **Customize > Skills**, upload the zip and switch it on.
-4. Upload your slides and ask: "Give me 30 midsem practice questions from these slides."
+1. Start a **new chat**
+2. Upload your slides (PDF or PowerPoint)
+3. Ask for questions. Some examples:
 
-## Example prompts
+| You want | Type this |
+|---|---|
+| A mix of everything | `Give me 20 midsem practice questions from these slides` |
+| Only one type | `Only MCQs, 30 questions` · `Just fill-in-the-blank, 15 questions` |
+| Your own mix | `10 MCQs, 5 true/false and 2 short answer questions` |
+| Questions one by one | `Quiz me one question at a time on these slides` |
+| A clickable quiz | `Make it an interactive quiz` |
+| Something to print | `Give me the questions as a printable PDF` |
+| Your lecturer's style | Upload a past paper too, and say `Make questions in the same style as this past paper` |
+| Code questions | `Only code tracing and error spotting questions from this Java lecture` |
 
-- "Make 20 mixed questions from these slides for my midsem."
-- "Here's last year's past paper. Make 10 new questions in the same style from these lecture slides."
-- "Quiz me one question at a time on chapter 3."
-- "Only code tracing and error spotting questions from this Java lecture."
+If you don't say how you want the quiz, Claude will ask you to pick: **in the chat**, **quiz mode** (one question at a time), **interactive quiz page**, or **printable PDF**. Say it upfront to skip the question, for example `30 MCQs as a printable PDF`.
 
-## Repo layout
+---
+
+## Not working?
+
+| Problem | Fix |
+|---|---|
+| Questions look like normal AI questions | Start your message with `Use the organic exam questions skill`. With the plugin you can also type `/` and pick it from the list. |
+| "Upload failed" | Upload the original zip. Don't unzip it and zip it again. |
+| I can't see **Plugins** or **Add marketplace** | Plugins need a paid plan. Use **Option B** instead. |
+| I can't see **Skills** in Customize | Turn on **Code execution and file creation** in Settings → Capabilities first. |
+| It works on my laptop but I want it on my phone | Do the setup on a computer first. Skills and plugins are saved to your Claude account. |
+| I installed both the plugin and the zip | Keep just one, so Claude doesn't get two copies. |
+
+---
+
+## For CBC members who want to contribute
 
 ```
-.claude-plugin/marketplace.json          # marketplace catalog (lists the plugins)
+.claude-plugin/marketplace.json            # the catalog (lists our plugins)
 plugins/exam-prep-kit/
-  .claude-plugin/plugin.json             # plugin manifest
+  .claude-plugin/plugin.json               # plugin name + version
   skills/organic-exam-questions/
-    SKILL.md                             # main instructions
-    references/question-types.md         # rules for each question type + JSON schema
-    scripts/check_quiz.py                # anti-giveaway checker
+    SKILL.md                               # main instructions
+    references/question-types.md           # rules for each question type
+    scripts/check_quiz.py                  # checks quizzes for giveaways
 ```
 
-## Contributing (CBC members)
+**To add a new skill:**
+1. Make a folder: `plugins/exam-prep-kit/skills/<skill-name>/` with a `SKILL.md` inside
+2. Increase `version` in `plugins/exam-prep-kit/.claude-plugin/plugin.json`
+3. Run `claude plugin validate .`
+4. Test it on real slides, then open a pull request saying what you tested
 
-1. Add a new skill as a folder under `plugins/exam-prep-kit/skills/<skill-name>/` with a `SKILL.md`.
-2. Bump `version` in `plugins/exam-prep-kit/.claude-plugin/plugin.json`.
-3. Run `claude plugin validate .` before opening a pull request.
-4. Test it on real course slides and note what you tried in the PR.
+**When releasing a new version:** zip the `organic-exam-questions` folder (the folder itself, not just its contents), name it exactly `organic-exam-questions.zip`, and attach it to a new GitHub Release. The download link above always points to the newest release.
 
-To test the checker on its own:
-
-```bash
-python plugins/exam-prep-kit/skills/organic-exam-questions/scripts/check_quiz.py quiz.json
-```
+**Coming next:** Lecturer Style · Exam Mode · Explain My Mistakes · Hot Topics · Cram Sheet
