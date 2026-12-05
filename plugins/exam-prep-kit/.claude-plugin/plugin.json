@@ -1,8 +1,15 @@
 {
   "name": "exam-prep-kit",
+  "displayName": "Exam Prep Kit",
   "description": "Turn lecture slides into organic, exam-style practice questions with no AI giveaways",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": {
-    "name": "Reuben Amuzu (Amson)"
-  }
+    "name": "Reuben Amuzu (Amson)",
+    "url": "https://github.com/reubenamuzu"
+  },
+  "homepage": "https://github.com/reubenamuzu/exam-prep-kit",
+  "repository": "https://github.com/reubenamuzu/exam-prep-kit",
+  "license": "MIT",
+  "keywords": ["exam-prep", "quiz", "students", "education", "practice-questions"],
+  "icon": "./icon.png"
 }

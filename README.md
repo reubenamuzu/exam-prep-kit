@@ -1,3 +1,5 @@
+<img src="plugins/exam-prep-kit/icon.png" width="96" alt="Exam Prep Kit icon">
+
 # Exam Prep Kit 📚
 
 **Practice questions that don't give the answer away.**
@@ -119,3 +121,7 @@ plugins/exam-prep-kit/
 **When releasing a new version:** zip the `organic-exam-questions` folder (the folder itself, not just its contents), name it exactly `organic-exam-questions.zip`, and attach it to a new GitHub Release. The download link above always points to the newest release.
 
 **Coming next:** Lecturer Style · Exam Mode · Explain My Mistakes · Hot Topics · Cram Sheet
+
+---
+
+MIT License © 2026 Reuben Korsi Amuzu. See [LICENSE](LICENSE).
