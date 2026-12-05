@@ -1,6 +1,6 @@
 # Exam Prep Kit 📚
 
-**Practice questions that don't give the answer away.** Built by the KNUST Claude Builder Club (CBC).
+**Practice questions that don't give the answer away.**
 
 When you upload slides to Claude and ask for questions, the right answer is usually the longest one, the wrong options are silly, and the answer keeps landing on B or C. You score high but don't learn much.
 
@@ -98,7 +98,7 @@ If you don't say how you want the quiz, Claude will ask you to pick: **in the ch
 
 ---
 
-## For CBC members who want to contribute
+## For people who want to contribute
 
 ```
 .claude-plugin/marketplace.json            # the catalog (lists our plugins)
