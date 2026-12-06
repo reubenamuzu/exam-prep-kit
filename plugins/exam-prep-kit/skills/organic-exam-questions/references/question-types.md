@@ -77,7 +77,7 @@ Each type lists what it's good for, how to write it well, and the giveaways to a
 ## 11. Case study / scenario set — `case_study`
 **Good for:** applying several concepts at once, like real structured exam questions.
 **Write it well:** a short realistic scenario (a local business, a school system, a hospital, a mobile money service), followed by 2–4 sub-questions of increasing difficulty. Sub-questions can be any type above.
-**Avoid:** scenarios where the answer doesn't really need the scenario.
+**Avoid:** scenarios where the answer doesn't really need the scenario. Sub-questions may say "the scenario above", since that is the question's own scenario, but never point to a scenario or example from the slides; write it out in full instead.
 
 ## 12. Essay / structured question — `essay`
 **Good for:** finals and longer-answer sections.

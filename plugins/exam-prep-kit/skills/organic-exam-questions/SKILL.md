@@ -41,6 +41,16 @@ For everything else, use what the student said. For anything not said, use these
 Read `references/question-types.md` before writing. It has the rules for each type, including the specific giveaways to avoid for that type.
 
 Rules that apply to every type:
+- **Every question stands on its own.** Write each question as it would appear on a printed exam paper. A student sitting the exam has no slides in front of them, and a real lecturer never points back to the course materials. So questions and options never mention the lecture, the slides, the notes, the lecturer, "the course", "in class", "as discussed", "according to the lecture", "the example from slide 12", or a slide example by its nickname ("the cow example", "the bank scenario we saw"). If a question needs the situation from a slide example, describe that situation fully inside the question, ideally with changed names and numbers. The test: someone who has never seen these slides, but knows the subject, should be able to read the question and know exactly what is being asked.
+
+  | Don't write | Write instead |
+  |---|---|
+  | According to the lecture, what is cache memory? | What is the main purpose of cache memory? |
+  | In the cow example from the slides, which attribute is the primary key? | A farm database stores each cow's tag number, breed, birth date and owner. Which attribute is the best primary key? |
+  | What does the lecture say contradicts this claim? | A student claims that RAM keeps its data after the computer is switched off. What is wrong with this claim? |
+  | Which of the slide's three causes of deadlock is missing below? | Three conditions for deadlock are listed below. Which necessary condition is missing? |
+
+  Slide and page references belong only in the answer key, where they help the student revise.
 - **Vary the stems.** Mix scenarios ("A cashier at a supermarket…"), "a student claims X; what is wrong?", direct questions, comparisons and "what happens if…". Avoid repeating "Which of the following…".
 - **Use fresh examples.** Keep the slide's concept but change the numbers, names or situation, so the student must understand the idea rather than recognise a sentence. Use local, everyday settings where they fit.
 - **Don't echo.** The correct answer should not reuse a distinctive word from the stem that no wrong option uses.
@@ -54,7 +64,7 @@ Save the quiz as JSON in the schema in `references/question-types.md` (end of fi
 python scripts/check_quiz.py quiz.json
 ```
 
-It checks answer-length giveaways, answer-letter balance, "all/none of the above" answers, word echo, true/false balance, multiple-select variety, matching and ordering traps, and missing marking schemes. Fix every ERROR and every WARNING you agree with, then run it again until it's clean. Shuffle the options of single-answer MCQs if the letter spread is off.
+It checks for questions that point back to the lecture or slides, answer-length giveaways, answer-letter balance, "all/none of the above" answers, word echo, true/false balance, multiple-select variety, matching and ordering traps, and missing marking schemes. Fix every ERROR and every WARNING you agree with, then run it again until it's clean. Shuffle the options of single-answer MCQs if the letter spread is off.
 
 If code execution isn't available, go through the same checks by hand: for each MCQ, compare option lengths and confirm the correct letter isn't predictable across the quiz.
 

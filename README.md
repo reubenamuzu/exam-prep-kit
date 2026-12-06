@@ -11,6 +11,7 @@ Exam Prep Kit makes Claude write questions that feel like your lecturer set them
 - **12 question types:** MCQ, multiple select, true/false, fill-in, matching, ordering, short answer, calculation, code tracing, error spotting, case study and essay
 - **You choose** which types you want and how many
 - **Tricky but fair options** built from mistakes students actually make
+- **Reads like a real exam paper:** no "according to the lecture" or "in the example from the slides"; every question stands on its own
 - **Answer key at the end** with the slide each answer came from
 - **Quiz mode, interactive quiz page, or printable PDF**, whichever you prefer
 

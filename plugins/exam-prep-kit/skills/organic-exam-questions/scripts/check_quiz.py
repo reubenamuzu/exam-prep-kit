@@ -20,6 +20,44 @@ STOPWORDS = {
 }
 AOTA = re.compile(r"\b(all|none|both|neither) of the (above|options|these)\b", re.I)
 
+# Questions must stand alone, like a printed exam paper: no pointing back to the course materials.
+MATERIAL_REFS = [
+    r"\b(the|this|our|today'?s|your|previous|last) (lectures?|lessons?|class|course|module|notes|handouts?|presentation|slides?|slide ?deck|deck|reading)\b",
+    r"\b(lecture|lesson|slide|page)s? ?#?\d+",
+    r"\b(the|your|our) lecturer\b",
+    r"\baccording to (the|your|our)\b",
+    r"\bas (discussed|explained|shown|mentioned|seen|covered|taught|described|defined|stated|presented)\b",
+    r"\b(in|during|from) (class|the lecture|the slides|the notes)\b",
+    r"\bwe (saw|discussed|learned|learnt|covered|studied|looked at)\b",
+    r"\b(provided|given|uploaded) (material|notes|slides|content)\b",
+]
+MATERIAL_RE = re.compile("|".join(MATERIAL_REFS), re.I)
+# A slide example referred to by nickname, e.g. "using the cow example", "in the bank scenario"
+NICKNAME_RE = re.compile(
+    r"\b(using|in|from|recall|consider|remember|based on|revisit|for) the [a-z][\w\-]*( [a-z][\w\-]*)? (example|scenario|case study|illustration|analogy|demo)\b",
+    re.I,
+)
+
+
+def question_texts(q):
+    """Text a student sees when sitting the question (not the answer key)."""
+    texts = [q.get("stem", "")]
+    for key in ("options", "items", "left", "right"):
+        texts += [str(t) for t in (q.get(key) or [])]
+    return [t for t in texts if t]
+
+
+def check_standalone(q, qid):
+    for t in question_texts(q):
+        m = MATERIAL_RE.search(t)
+        if m:
+            err(qid, f"points back to the course materials ('{m.group(0)}'); rewrite so it stands alone like an exam question")
+            return
+        n = NICKNAME_RE.search(t)
+        if n:
+            warn(qid, f"refers to an example by name ('{n.group(0)}'); describe the situation in full inside the question")
+            return
+
 errors, warnings = [], []
 
 
@@ -110,6 +148,7 @@ def check_question(q, stats, qid=None):
         stats["levels"][str(q["level"]).lower()] += 1
     if not q.get("stem") and t not in ("ordering", "matching"):
         err(qid, "missing stem")
+    check_standalone(q, qid)
 
     if t == "mcq":
         check_choice(q, qid, stats)
