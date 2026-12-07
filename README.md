@@ -45,7 +45,7 @@ Done ✅
 ### Option B: Free plan (or if Option A doesn't work for you) → upload the skill
 
 **1. Download the skill:** [organic-exam-questions.zip](https://github.com/reubenamuzu/exam-prep-kit/releases/latest/download/organic-exam-questions.zip)
-⚠️ **Don't unzip it.** Claude needs the zip file itself.
+⚠️❗ **Don't unzip it.** Claude needs the zip file itself.
 
 **2. Turn on file creation**
 - **Settings** → **Capabilities** → turn on **Code execution and file creation** (or **Create and edit files**)
@@ -121,7 +121,7 @@ plugins/exam-prep-kit/
 
 **When releasing a new version:** zip the `organic-exam-questions` folder (the folder itself, not just its contents), name it exactly `organic-exam-questions.zip`, and attach it to a new GitHub Release. The download link above always points to the newest release.
 
-**Coming next:** Lecturer Style · Exam Mode · Explain My Mistakes · Hot Topics · Cram Sheet
+**Coming next:** Lecturer Style · Exam Mode · Explain My Mistakes · Hot Topics · Cram Sheet · And more
 
 ---
 
