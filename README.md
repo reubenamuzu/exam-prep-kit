@@ -1,8 +1,8 @@
-<!-- <img src="plugins/exam-prep-kit/icon.png" width="96" alt="Exam Prep Kit icon"> -->
 
-![Exam Prep Kit demo](assets/exam-prep-kit-demo.gif)
 
 # Exam Prep Kit 📚
+
+![Exam Prep Kit demo](assets/exam-prep-kit-demo.gif)
 
 **Practice questions that don't give the answer away.**
 
