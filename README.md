@@ -1,4 +1,6 @@
-<img src="plugins/exam-prep-kit/icon.png" width="96" alt="Exam Prep Kit icon">
+<!-- <img src="plugins/exam-prep-kit/icon.png" width="96" alt="Exam Prep Kit icon"> -->
+
+![Exam Prep Kit demo](assets/demovideo.mp4)
 
 # Exam Prep Kit 📚
 
